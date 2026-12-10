@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiostreamdeck-mcp"
+version = "0.1.0"
+description = "Async client for the MCP server built into the Elgato Stream Deck app (8.0+)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = ["aiohttp>=3.10"]
+keywords = ["stream deck", "mcp", "model context protocol", "home assistant", "asyncio"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Home Automation",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/rvst1104/python-streamdeck-mcp"
+Issues = "https://github.com/rvst1104/python-streamdeck-mcp/issues"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "pytest-cov>=6.0",
+  "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiostreamdeck_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--cov=aiostreamdeck_mcp --cov-report=term-missing --cov-fail-under=95"
+
+[tool.coverage.run]
+branch = true
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+files = ["src", "tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC", "RUF", "PL", "TRY", "D"]
+ignore = ["D203", "D213", "PLR0913", "PLR2004", "TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "D", "E501", "PLR0911", "PLR0912", "PLR0915", "PLR0917", "SLF001", "ASYNC109", "ASYNC110", "C901",
+]
